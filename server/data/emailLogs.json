@@ -130,6 +130,32 @@
       "recipient": "customer@example.com",
       "fromEmail": "ganesh.kale@cybaemtech.com",
       "sentAt": "2026-01-06T11:25:40.823Z"
+    },
+    {
+      "id": "8m8yr3r8j",
+      "customerId": "1",
+      "transactionId": "1767698689984",
+      "transactionType": "quote",
+      "type": "manual",
+      "status": "sent",
+      "subject": "Quote QT-000022 from Cybaem Tech",
+      "body": "Please find the attached quote QT-000022 for your review.",
+      "recipient": "customer@example.com",
+      "fromEmail": "ganesh.kale@cybaemtech.com",
+      "sentAt": "2026-01-06T11:38:59.059Z"
+    },
+    {
+      "id": "3aknfmtv0",
+      "customerId": "6",
+      "transactionId": "1767693714819",
+      "transactionType": "quote",
+      "type": "manual",
+      "status": "sent",
+      "subject": "Quote QT-000021 from Cybaem Tech",
+      "body": "Please find the attached quote QT-000021 for your review.",
+      "recipient": "customer@example.com",
+      "fromEmail": "ganesh.kale@cybaemtech.com",
+      "sentAt": "2026-01-06T11:39:22.752Z"
     }
   ]
 }

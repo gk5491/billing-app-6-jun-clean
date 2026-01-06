@@ -45,7 +45,7 @@
       "status": "SENT",
       "emailRecipients": [],
       "createdAt": "2026-01-06T11:24:49.984Z",
-      "updatedAt": "2026-01-06T11:25:41.158Z",
+      "updatedAt": "2026-01-06T11:38:59.372Z",
       "createdBy": "Admin User",
       "activityLogs": [
         {
@@ -65,6 +65,13 @@
         {
           "id": "3",
           "timestamp": "2026-01-06T11:25:41.158Z",
+          "action": "sent",
+          "description": "Quote has been sent to customer",
+          "user": "Admin User"
+        },
+        {
+          "id": "4",
+          "timestamp": "2026-01-06T11:38:59.372Z",
           "action": "sent",
           "description": "Quote has been sent to customer",
           "user": "Admin User"
@@ -116,7 +123,7 @@
       "status": "SENT",
       "emailRecipients": [],
       "createdAt": "2026-01-06T10:01:54.819Z",
-      "updatedAt": "2026-01-06T10:29:50.951Z",
+      "updatedAt": "2026-01-06T11:39:23.061Z",
       "createdBy": "Admin User",
       "activityLogs": [
         {
@@ -143,6 +150,13 @@
         {
           "id": "4",
           "timestamp": "2026-01-06T10:29:50.951Z",
+          "action": "sent",
+          "description": "Quote has been sent to customer",
+          "user": "Admin User"
+        },
+        {
+          "id": "5",
+          "timestamp": "2026-01-06T11:39:23.061Z",
           "action": "sent",
           "description": "Quote has been sent to customer",
           "user": "Admin User"
