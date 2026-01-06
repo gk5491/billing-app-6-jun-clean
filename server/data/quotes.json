@@ -1,6 +1,77 @@
 {
   "quotes": [
     {
+      "id": "1767698689984",
+      "quoteNumber": "QT-000022",
+      "referenceNumber": "",
+      "date": "2026-01-06",
+      "expiryDate": "",
+      "customerId": "1",
+      "customerName": "CYBAEM TECH PRIVATE LIMITED ",
+      "billingAddress": {},
+      "shippingAddress": {},
+      "salesperson": "Sujay",
+      "projectName": "",
+      "subject": "",
+      "placeOfSupply": "",
+      "pdfTemplate": "Standard Template",
+      "items": [
+        {
+          "id": "1",
+          "itemId": "1766056260714",
+          "name": "Rice (Copy)",
+          "description": "Bulk purchase of raw rice directly from vendors. High-grade grains with minimal impurities.",
+          "quantity": 1,
+          "unit": "",
+          "rate": 60,
+          "discount": 0,
+          "discountType": "percentage",
+          "tax": 0,
+          "taxName": "none",
+          "amount": 60
+        }
+      ],
+      "subTotal": 60,
+      "shippingCharges": 0,
+      "tdsType": "",
+      "tdsAmount": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "igst": 0,
+      "adjustment": 0,
+      "total": 60,
+      "customerNotes": "Looking forward for your business.",
+      "termsAndConditions": "",
+      "status": "SENT",
+      "emailRecipients": [],
+      "createdAt": "2026-01-06T11:24:49.984Z",
+      "updatedAt": "2026-01-06T11:25:41.158Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-01-06T11:24:49.984Z",
+          "action": "created",
+          "description": "Quote created for ₹60",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-01-06T11:25:24.833Z",
+          "action": "sent",
+          "description": "Quote has been sent to customer",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-01-06T11:25:41.158Z",
+          "action": "sent",
+          "description": "Quote has been sent to customer",
+          "user": "Admin User"
+        }
+      ]
+    },
+    {
       "id": "1767693714819",
       "quoteNumber": "QT-000021",
       "referenceNumber": "",
@@ -1475,5 +1546,5 @@
       "convertedTo": "invoice"
     }
   ],
-  "nextQuoteNumber": 22
+  "nextQuoteNumber": 23
 }

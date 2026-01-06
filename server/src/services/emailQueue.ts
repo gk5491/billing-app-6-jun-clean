@@ -6,7 +6,7 @@
 
 import Bull from 'bull';
 import { EmailProviderAdapter } from './emailProviderAdapter';
-import { db } from '../database';
+import { db } from '../database/index';
 import { emailAudits } from '../database/schema';
 import { eq, sql } from 'drizzle-orm';
 
@@ -39,7 +39,7 @@ export class EmailQueue {
           port: parseInt(process.env.REDIS_PORT || '6379'),
         };
     
-    this.queue = new Bull('email-queue', redisConfig, {
+    this.queue = new Bull('email-queue', typeof redisConfig === 'string' ? redisConfig : `redis://${redisConfig.host}:${redisConfig.port}`, {
       defaultJobOptions: {
         attempts: 5,
         backoff: {

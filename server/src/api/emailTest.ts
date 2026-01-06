@@ -5,7 +5,6 @@
  */
 
 import { Router, Request, Response } from 'express';
-import { z } from 'zod';
 import { EmailProviderAdapter } from '../services/emailProviderAdapter';
 import { EmailQueue } from '../services/emailQueue';
 
@@ -16,20 +15,31 @@ const router = Router();
 // Send test email to verify SMTP configuration
 // =====================================================
 
-const testEmailSchema = z.object({
-  recipient: z.string().email('Invalid email address'),
-});
-
 router.post('/test', async (req: Request, res: Response) => {
   try {
-    const { recipient } = testEmailSchema.parse(req.body);
+    // Manually extract recipient from body
+    const recipient = req.body?.recipient;
     
+    console.log('Sending test email to:', recipient);
+    console.log('Request body:', req.body);
+
+    if (!recipient) {
+      return res.status(400).json({
+        success: false,
+        error: 'Recipient email is required in the request body',
+        debug: {
+          body: req.body,
+          headers: req.headers
+        }
+      });
+    }
+
     // Initialize email provider if not already done
     EmailProviderAdapter.initialize();
     
     // Send test email
     const result = await EmailProviderAdapter.send({
-      to: [recipient],
+      to: [recipient as string],
       subject: '✅ SMTP Test Email - Billing System',
       html: `
         <h1>Email Configuration Test</h1>
@@ -39,7 +49,6 @@ router.post('/test', async (req: Request, res: Response) => {
           <li>SMTP Host: ${process.env.SMTP_HOST}</li>
           <li>SMTP Port: ${process.env.SMTP_PORT}</li>
           <li>From: ${process.env.SMTP_USER}</li>
-          <li>Organization: ${process.env.ORGANIZATION_NAME}</li>
         </ul>
         <p>This email was sent at: ${new Date().toLocaleString()}</p>
       `,
@@ -52,7 +61,6 @@ Configuration Details:
 - SMTP Host: ${process.env.SMTP_HOST}
 - SMTP Port: ${process.env.SMTP_PORT}
 - From: ${process.env.SMTP_USER}
-- Organization: ${process.env.ORGANIZATION_NAME}
 
 This email was sent at: ${new Date().toLocaleString()}
       `,
@@ -69,18 +77,10 @@ This email was sent at: ${new Date().toLocaleString()}
   } catch (error: any) {
     console.error('Test email failed:', error);
     
-    if (error instanceof z.ZodError) {
-      return res.status(400).json({
-        success: false,
-        error: 'Validation error',
-        details: error.errors,
-      });
-    }
-    
     return res.status(500).json({
       success: false,
       error: error.message || 'Failed to send test email',
-      hint: 'Check your SMTP configuration in .env file',
+      hint: 'Check your SMTP configuration in your settings. If using Gmail, ensure you use an App Password.',
     });
   }
 });
@@ -110,7 +110,7 @@ router.post('/verify', async (req: Request, res: Response) => {
       return res.status(500).json({
         success: false,
         error: 'SMTP connection failed',
-        hint: 'Check your SMTP credentials and network connection',
+        hint: 'Check your SMTP credentials. If using Gmail, ensure you use an App Password and that 2-Step Verification is enabled.',
       });
     }
     
@@ -144,9 +144,5 @@ router.get('/queue/stats', async (req: Request, res: Response) => {
     });
   }
 });
-
-// =====================================================
-// Export Router
-// =====================================================
 
 export default router;

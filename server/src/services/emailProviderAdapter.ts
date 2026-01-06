@@ -30,15 +30,17 @@ export class EmailProviderAdapter {
   static initialize() {
     this.transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: parseInt(process.env.SMTP_PORT || '587'),
-      secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
+      port: parseInt(process.env.SMTP_PORT || '465'),
+      secure: process.env.SMTP_SECURE === 'true' || process.env.SMTP_PORT === '465',
       auth: {
-        user: process.env.SMTP_USER, // Your organization email
-        pass: process.env.SMTP_PASS, // App password or email password
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
       },
       tls: {
-        rejectUnauthorized: false, // Allow self-signed certificates (set to true in production)
+        rejectUnauthorized: false,
       },
+      debug: true,
+      logger: true,
     });
     
     console.log('✅ SMTP Email Provider initialized');
@@ -49,6 +51,7 @@ export class EmailProviderAdapter {
    */
   static async verify(): Promise<boolean> {
     try {
+      if (!this.transporter) this.initialize();
       await this.transporter.verify();
       console.log('✅ SMTP connection verified successfully');
       return true;
@@ -94,6 +97,8 @@ export class EmailProviderAdapter {
         messageId: info.messageId,
         to: params.to,
         subject: params.subject,
+        response: info.response,
+        envelope: info.envelope
       });
       
       return {
@@ -103,24 +108,6 @@ export class EmailProviderAdapter {
     } catch (error: any) {
       console.error('❌ Failed to send email:', error.message);
       throw new Error(`Email send failed: ${error.message}`);
-    }
-  }
-  
-  /**
-   * Send test email to verify configuration
-   */
-  static async sendTestEmail(recipient: string): Promise<boolean> {
-    try {
-      await this.send({
-        to: [recipient],
-        subject: 'Test Email - Billing System',
-        html: '<h1>Email Configuration Test</h1><p>If you received this email, your SMTP configuration is working correctly!</p>',
-        text: 'Email Configuration Test\n\nIf you received this email, your SMTP configuration is working correctly!',
-      });
-      
-      return true;
-    } catch (error) {
-      return false;
     }
   }
 }
