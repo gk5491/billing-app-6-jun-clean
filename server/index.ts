@@ -2,9 +2,22 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { EmailProviderAdapter } from './src/services/emailProviderAdapter';
+import { EmailQueue } from './src/services/emailQueue';
+import emailTestRouter from './src/api/emailTest';
 
 const app = express();
 const httpServer = createServer(app);
+
+// Initialize email services
+EmailProviderAdapter.initialize();
+EmailQueue.initialize();
+
+// Verify SMTP connection
+EmailProviderAdapter.verify();
+
+// Register email test routes
+app.use('/api/email', emailTestRouter);
 
 declare module "http" {
   interface IncomingMessage {

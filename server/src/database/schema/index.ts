@@ -108,3 +108,26 @@ export const bankAccounts = pgTable('bank_accounts', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
+
+export const emailAudits = pgTable('email_audits', {
+  id: text('id').primaryKey(),
+  transactionType: varchar('transaction_type', { length: 50 }).notNull(),
+  transactionId: text('transaction_id').notNull(),
+  customerId: text('customer_id').notNull(),
+  status: varchar('status', { length: 50 }).notNull().default('pending'),
+  toAddresses: text('to_addresses').notNull(),
+  ccAddresses: text('cc_addresses'),
+  bccAddresses: text('bcc_addresses'),
+  subject: varchar('subject', { length: 255 }).notNull(),
+  bodyHtml: text('body_html').notNull(),
+  bodyText: text('body_text').notNull(),
+  sentAt: timestamp('sent_at'),
+  errorMessage: text('error_message'),
+  providerMessageId: varchar('provider_message_id', { length: 255 }),
+  providerResponse: text('provider_response'),
+  attempts: integer('attempts').notNull().default(0),
+  userId: text('user_id'),
+  metadata: jsonb('metadata'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});
