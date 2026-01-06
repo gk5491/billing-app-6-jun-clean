@@ -1,0 +1,150 @@
+(Customer Lifecycle × Email Interaction Model for a Billing Application)
+You are acting as a Senior Product Architect & Backend System Designer.
+Design a customer lifecycle communication system for a billing / accounting application inspired by Zoho Books, with strict control over when emails are sent and when they are not.
+The system must be transaction-driven, legally safe, and non-spammy, following best practices used in mature SaaS billing platforms.
+🎯 Core Objective
+Design exact email behavior rules across the entire customer lifecycle, ensuring:
+No accidental emails
+No internal system noise sent to customers
+Full manual + automated control
+Clear separation between internal events and customer-facing transactions
+1️⃣ Customer Creation
+Action
+Create customer with:
+Name
+Email
+Contact persons
+GST / address / currency
+Email Rules
+❌ No email is sent automatically
+Reason:
+Customer creation is an internal business action
+Prevents spam, consent issues, and legal risk
+Optional (Advanced / Configurable)
+Allow manual welcome email via:
+Workflow rule
+CRM integration
+Must be opt-in, never default
+2️⃣ Customer Update (Edit Customer)
+Examples
+Email updated
+Address or GST changed
+Status changed (Active / Inactive)
+Email Rules
+❌ No email to customer
+Internal edits must not notify customers
+Allowed Automation
+✔ Internal notifications only (e.g., Accounts/Admin team)
+Example:
+“Notify finance team when customer email changes”
+3️⃣ Contact Persons (Sub-Contacts)
+Behavior
+Multiple contact persons with:
+Role (Billing / Finance / Owner)
+Email
+Email Rules
+❌ No email on creation or update
+Later Usage
+Transaction emails can be sent to:
+Primary contact
+Selected contact persons
+Must be explicitly chosen per transaction
+4️⃣ Transaction Creation (First Real Customer Interaction)
+Transactions
+Invoice
+Estimate
+Sales Order
+Credit Note
+Email Rules
+Default state: ❌ Do not send email
+User must choose:
+Send now
+Send later
+Do not send
+Reason
+Prevent accidental billing emails
+Maintain legal & financial correctness
+5️⃣ Allowed Customer Email Scenarios (Strict)
+A) Manual Email Send
+User clicks Email on a transaction
+Customer receives:
+Email body
+PDF attachment
+Payment link (if invoice)
+B) Automated Emails (Configured Only)
+Invoice reminders:
+Before due
+On due date
+After due
+Only if:
+Invoice is unpaid
+Customer is active
+Recurring invoices:
+Auto-generated
+Auto-emailed only if enabled
+C) Workflow-Based Emails
+Example:
+When invoice status = Overdue → send reminder
+6️⃣ Customer Statement Handling
+Flow
+Statement is generated manually
+Previewed by staff
+Emailed manually
+Customer Receives
+Clean PDF only
+Date-filtered data
+Must NOT Receive
+UI screens
+Internal notes
+System metadata
+7️⃣ Payments & Receipts
+Payment Recorded
+❌ No email by default
+Email Sent Only If
+“Send payment receipt” is enabled
+OR manually triggered
+Customer Receives
+Confirmation + receipt PDF
+8️⃣ Client Portal (Different Communication Model)
+If enabled
+Customers can:
+View invoices
+Download PDFs
+Pay online
+View statements
+Email Role
+Notifications only (not document delivery)
+Used for:
+Login
+Activity alerts
+Payment confirmation
+9️⃣ Explicitly Forbidden Emails
+Customers must never receive:
+Customer creation alerts
+Internal updates
+Draft documents
+Notes or comments
+Deleted record alerts
+If a system sends these → it is poorly designed.
+🔁 Summary Interaction Map
+Create customer      → No email
+Update customer      → No email
+Add contact person   → No email
+Create transaction  → No email by default
+Send invoice        → Email + PDF
+Invoice overdue     → Auto reminder (if enabled)
+Generate statement  → Manual email only
+Receive payment     → Optional receipt email
+Enable portal       → Login email
+🧠 Design Philosophy (Non-Negotiable)
+Transaction-driven, not event-noisy
+Customer emails must be intentional
+Internal events ≠ customer communication
+Automation must be opt-in
+Legal safety > convenience
+🧩 Deliverables Expected from the System
+Clear backend email-trigger rules
+Workflow engine with opt-in automation
+Role-based contact selection
+Consistent behavior across all modules
+No hidden or automatic customer emails
